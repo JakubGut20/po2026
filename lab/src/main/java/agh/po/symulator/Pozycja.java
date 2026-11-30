@@ -6,8 +6,27 @@ public class Pozycja {
 
 
     public void aktualizujPozycje(double deltaX, double deltaY) {
-        this.x += deltaX;
-        this.y += deltaY;
+        x = deltaX;
+        y = deltaY;
+    }
+
+    public void przemiesc(double dt, double V, Pozycja cel) {
+        if(cel == null) {
+            return;
+        }
+
+        double dx = cel.getX() - x;
+        double dy = cel.getY() - y;
+        double odleglosc = Math.sqrt(dx*dx + dy*dy);
+        double krok = V*dt;
+
+        if(odleglosc <= krok) {
+            x = cel.getX();
+            y = cel.getY();
+        } else {
+            x += krok*(dx/odleglosc);
+            y += krok*(dy/odleglosc);
+        }
     }
 
     public String getPozycja() {
