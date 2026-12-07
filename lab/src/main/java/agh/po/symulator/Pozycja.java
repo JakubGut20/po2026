@@ -46,3 +46,5 @@ public class Pozycja {
         this.y = y;
     }
 }
+
+//
