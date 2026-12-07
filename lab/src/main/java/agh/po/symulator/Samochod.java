@@ -43,9 +43,13 @@ public class Samochod {
         mojSamochod.wlacz();
         System.out.println("Obroty po włączeniu: " + mojSamochod.getSilnik().getObroty());
 
-        mojSamochod.getSkrzynia().getSprzeglo().wcisnij();
-        mojSamochod.getSkrzynia().zwiekszBieg();
-        mojSamochod.getSkrzynia().getSprzeglo().zwolnij();
+        try {
+            mojSamochod.getSkrzynia().getSprzeglo().wcisnij();
+            mojSamochod.getSkrzynia().zwiekszBieg();
+            mojSamochod.getSkrzynia().getSprzeglo().zwolnij();
+        } catch (Exception e) {
+            System.out.println("Błąd zmiany biegu: " + e.getMessage());
+        }
 
         System.out.println("Aktualny bieg: " + mojSamochod.getSkrzynia().getAktualnyBieg());
         System.out.println("Stan sprzegla: " + mojSamochod.getSkrzynia().getSprzeglo().getStanSprzegla());
