@@ -10,12 +10,10 @@
             xmlns="http://javafx.com/javafx/17.0.12"
             xmlns:fx="http://javafx.com/fxml/1">
 
-    <!-- LEWA STRONA: zwijane panele w ScrollPane (nic nie zostanie ucięte przy wysokości 600 px) -->
     <left>
         <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="270.0" BorderPane.alignment="CENTER">
             <content>
                 <VBox spacing="2.0">
-                    <!-- Panel: Samochód -->
                     <TitledPane animated="true" expanded="true" text="Samochód">
                         <content>
                             <VBox spacing="6.0">
@@ -47,7 +45,6 @@
                         </content>
                     </TitledPane>
 
-                    <!-- Panel: Skrzynia Biegów -->
                     <TitledPane animated="true" expanded="true" text="Skrzynia Biegów">
                         <content>
                             <VBox spacing="6.0">
@@ -79,7 +76,6 @@
                         </content>
                     </TitledPane>
 
-                    <!-- Panel: Silnik -->
                     <TitledPane animated="true" expanded="true" text="Silnik">
                         <content>
                             <VBox spacing="6.0">
@@ -111,7 +107,6 @@
                         </content>
                     </TitledPane>
 
-                    <!-- Panel: Sprzęgło -->
                     <TitledPane animated="true" expanded="true" text="Sprzęgło">
                         <content>
                             <VBox spacing="6.0">
@@ -147,7 +142,6 @@
         </ScrollPane>
     </left>
 
-    <!-- ŚRODEK: pasek wyboru samochodu + zielona mapa -->
     <center>
         <VBox style="-fx-background-color: lightgreen;" BorderPane.alignment="CENTER">
             <HBox alignment="CENTER" spacing="8.0">
