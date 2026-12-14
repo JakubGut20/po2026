@@ -1,11 +1,15 @@
 package agh.po.symulator;
 
 public class Samochod {
+    private String model;
+    private String nrRejestracyjny;
     Silnik silnik;
     SkrzyniaBiegow skrzynia;
     Pozycja aktualnaPozycja;
 
-    public Samochod(Silnik silnik, SkrzyniaBiegow skrzynia, Pozycja aktualnaPozycja) {
+    public Samochod(String model,String nrRejestracyjny,Silnik silnik, SkrzyniaBiegow skrzynia, Pozycja aktualnaPozycja) {
+        this.model = model;
+        this.nrRejestracyjny = nrRejestracyjny;
         this.silnik = silnik;
         this.skrzynia = skrzynia;
         this.aktualnaPozycja = aktualnaPozycja;
@@ -31,6 +35,26 @@ public class Samochod {
         return aktualnaPozycja;
     }
 
+    public String getModel() {
+        return model;
+    }
+
+    public String getNrRejestracyjny() {
+        return nrRejestracyjny;
+    }
+
+    public int getWaga() {
+        return silnik.getWaga() + skrzynia.getWaga() + skrzynia.getSprzeglo().getWaga();
+    }
+
+    public double getPredkosc() {
+        return silnik.getObroty() / 100.0 * skrzynia.getAktualnyBieg();
+    }
+
+    public String toString() {
+        return model + " (" + nrRejestracyjny + ")";
+    }
+
 
     public static void main(String[] args) {
         Sprzeglo sprzeglo = new Sprzeglo("Sprzeglo", 6, 450.0);
@@ -38,7 +62,7 @@ public class Samochod {
         Silnik silnik = new Silnik("1.8 TDI", 150, 5500.0, 5000);
         Pozycja pozycjaStarowa = new Pozycja(0.0,0.0);
 
-        Samochod mojSamochod = new Samochod(silnik, skrzynia,pozycjaStarowa);
+        Samochod mojSamochod = new Samochod("Opel","KK12345",silnik, skrzynia,pozycjaStarowa);
 
         mojSamochod.wlacz();
         System.out.println("Obroty po włączeniu: " + mojSamochod.getSilnik().getObroty());
