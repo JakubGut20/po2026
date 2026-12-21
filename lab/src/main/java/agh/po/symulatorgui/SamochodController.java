@@ -1,6 +1,7 @@
 package agh.po.symulatorgui;
 
 import agh.po.symulator.*;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -13,7 +14,7 @@ import javafx.collections.ObservableList;
 import javafx.scene.control.Alert;
 import java.util.List;
 
-public class SamochodController {
+public class SamochodController implements SamochodListener {
     @FXML public TextField modelTextField;
     @FXML public TextField nrRejestracyjnyTextField;
     @FXML public TextField wagaSamochoduTextField;
@@ -93,71 +94,70 @@ public class SamochodController {
     }
 
     @FXML public void onWlaczButton() {
-        System.out.println("Wlacz");
         samochod.wlacz();
 
-        refresh();
+        //refresh();
     }
 
     @FXML public void onWylaczButton() {
-        System.out.println("Wylacz");
         samochod.wylacz();
 
-        refresh();
+        //refresh();
     }
 
     @FXML public void onZwiekszBieg() {
         try {
-            samochod.getSkrzynia().zwiekszBieg();
+            //samochod.getSkrzynia().zwiekszBieg();
+            samochod.zwiekszBieg();
         } catch (Exception e) {
             pokazBlad(e.getMessage());
         }
 
-        refresh();
+        //refresh();
     }
 
     @FXML public void onZmniejszBieg() {
         try {
-            samochod.getSkrzynia().zmniejszBieg();
+            samochod.zmniejszBieg();
         } catch (Exception e) {
             pokazBlad(e.getMessage());
         }
 
-        refresh();
+        //refresh();
     }
 
     @FXML public void onDodajGazuButton() {
-        samochod.getSilnik().zwiekszObroty();
+        samochod.zwiekszObroty();
 
-        refresh();
+        //refresh();
     }
 
     @FXML public void onDodajUjmijButton() {
-        samochod.getSilnik().zmniejszObroty();
-
-        refresh();
+        //samochod.getSilnik().zmniejszObroty();
+        samochod.zmniejszObroty();
+        //refresh();
     }
 
     @FXML public void onNacisnijSprzegloButton() {
-        samochod.getSkrzynia().getSprzeglo().wcisnij();
+        samochod.wcisnijSprzeglo();
 
-        refresh();
+        //refresh();
     }
 
     @FXML public void onZwolnijSprzegloButton() {
-        samochod.getSkrzynia().getSprzeglo().zwolnij();
-
-        refresh();
+        //samochod.getSkrzynia().getSprzeglo().zwolnij();
+        samochod.zwolnijSprzeglo();
+        //refresh();
     }
 
     @FXML public void onDodajNowyButton() {
 
-        refresh();
+        //refresh();
     }
 
     @FXML public void onUsunButton() {
 
-        refresh();
+        //refresh();
     }
 
 
@@ -194,14 +194,41 @@ public class SamochodController {
                 new Pozycja(60.0, 280.0)));
 
         samochodComboBox.setItems(samochody);
+        //samochodComboBox.getSelectionModel().selectFirst();
+        //samochod = samochodComboBox.getSelectionModel().getSelectedItem();
+
+       // samochodComboBox.setOnAction(event -> {
+         //   samochod = samochodComboBox.getSelectionModel().getSelectedItem();
+           // refresh();
+        //});
+
+        samochodComboBox.setOnAction(event ->
+                ustawAktywny(samochodComboBox.getSelectionModel().getSelectedItem()));
+
         samochodComboBox.getSelectionModel().selectFirst();
-        samochod = samochodComboBox.getSelectionModel().getSelectedItem();
+        ustawAktywny(samochodComboBox.getSelectionModel().getSelectedItem());
 
-        samochodComboBox.setOnAction(event -> {
-            samochod = samochodComboBox.getSelectionModel().getSelectedItem();
-            refresh();
+        //refresh();
+
+        mapaPane.setOnMouseClicked(event -> {
+            Pozycja cel = new Pozycja(event.getX(), event.getY());
+            samochod.jedzDo(cel);
         });
+    }
 
+    @Override
+    public void update() {
+        Platform.runLater(() -> refresh());
+    }
+
+    private void ustawAktywny(Samochod nowy) {
+        if(samochod != null) {
+            samochod.removeListener(this);
+        }
+        samochod = nowy;
+        if(samochod != null) {
+            samochod.addListener(this);
+        }
         refresh();
     }
 

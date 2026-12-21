@@ -29,6 +29,12 @@ public class Pozycja {
         }
     }
 
+    public boolean rowna(Pozycja inna) {
+        double tolerancja = 0.01;
+        return Math.abs(x - inna.getX()) < tolerancja
+                && Math.abs(y - inna.getY()) < tolerancja;
+    }
+
     public String getPozycja() {
         return "Aktualna pozycja to x = " + x + " , y= " + y;
     }
